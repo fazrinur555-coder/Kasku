@@ -180,6 +180,30 @@
 
         <!-- VIEW 1: DASHBOARD -->
         <section id="view-dashboard" class="space-y-6">
+          <!-- PWA Install Banner (auto-hidden when already installed as standalone app) -->
+          <div id="pwaInstallBanner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-3.5 sm:p-4 shadow-md shadow-emerald-600/15">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+                  <i data-lucide="smartphone" class="w-5 h-5 text-white"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-bold text-xs sm:text-sm leading-tight">Pasang Aplikasi KasKu di HP</div>
+                  <p id="pwaInstallBannerDesc" class="text-[11px] sm:text-xs text-emerald-50/90 mt-0.5 leading-snug">Buka layar penuh 1 klik dari menu utama HP tanpa browser.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btnInstallPwa" type="button" class="px-3 py-2 rounded-xl bg-white text-emerald-700 hover:bg-emerald-50 active:scale-[0.98] font-bold text-xs shadow-xs transition whitespace-nowrap flex items-center gap-1.5">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span id="btnInstallPwaLabel">Pasang</span>
+                </button>
+                <button id="btnDismissInstallBanner" type="button" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 transition" aria-label="Tutup banner instalasi" title="Tutup">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
           <!-- Quick Natural Input + Daily Check-in Streak Bar -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-2.5">
@@ -718,6 +742,10 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Semua data keuangan tersimpan lokal di perangkatmu tanpa akun dan tanpa dikirim ke server pihak ketiga.</p>
               </div>
               <div class="flex flex-wrap gap-2">
+                <button id="btnInstallFromSettings" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                  Pasang Aplikasi di HP
+                </button>
                 <button id="btnOpenPrivacyModal" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Kebijakan Privasi</button>
                 <button id="btnOpenReportFromSettings" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Laporan Bulanan</button>
               </div>
@@ -1350,10 +1378,76 @@
         <button id="btnSkipLicenseDemo" type="button" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition">
           Tutup / Lanjut Mode Demo
         </button>
-        <a id="licenseBuyLink" href="https://lynk.id/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+        <a id="licenseBuyLink" href="https://lynk.id/fazri_rizki" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
           Belum punya kode? Beli lisensi resmi →
         </a>
         <div id="licenseDeviceIdLabel" class="text-[10px] text-slate-400 font-mono"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PANDUAN PASANG APLIKASI DI HP -->
+  <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-slide-up">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">Pasang KasKu di Menu Utama HP</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Tampil layar penuh tanpa bar browser</p>
+          </div>
+        </div>
+        <button id="btnCloseInstallModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500" aria-label="Tutup">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <button id="tabInstallAndroid" type="button" class="py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition">Android (Chrome)</button>
+          <button id="tabInstallIos" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition">iPhone (Safari)</button>
+        </div>
+
+        <ol id="installStepsAndroid" class="space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
+            <span>Pastikan link ini dibuka lewat aplikasi <strong>Google Chrome</strong> (bukan browser bawaan HP atau browser WhatsApp).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+            <span>Ketuk ikon titik tiga <strong>⋮</strong> di pojok kanan atas Chrome.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center shrink-0 text-[11px]">3</span>
+            <span>Pilih <strong>"Instal aplikasi"</strong> atau <strong>"Tambahkan ke layar utama" → Instal</strong>. Ikon KasKu langsung muncul di layar utama HP-mu!</span>
+          </li>
+        </ol>
+
+        <ol id="installStepsIos" class="hidden space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
+            <span>Pastikan link ini dibuka lewat browser <strong>Safari</strong> di iPhone/iPad.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+            <span>Ketuk tombol <strong>Bagikan / Share</strong> (ikon kotak dengan panah ke atas) di bagian bawah layar.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-bold flex items-center justify-center shrink-0 text-[11px]">3</span>
+            <span>Geser ke bawah lalu pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong> → ketuk <strong>Tambah</strong>.</span>
+          </li>
+        </ol>
+
+        <div class="pt-1 flex gap-2">
+          <button id="btnCopyAppUrl" type="button" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Salin Link Aplikasi
+          </button>
+          <button id="btnDoneInstallModal" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            Mengerti
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -4685,8 +4779,154 @@
         showToast(result.message);
       });
 
+      // ===== PWA INSTALL PROMPT & GUIDE =====
+      const INSTALL_DISMISS_KEY = 'kasku_install_banner_dismissed_v1';
+      let deferredInstallPrompt = null;
+
+      function isRunningStandalone() {
+        try {
+          return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isIosDevice() {
+        return /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+      }
+
+      function updateInstallBannerVisibility() {
+        const banner = document.getElementById('pwaInstallBanner');
+        const settingsBtn = document.getElementById('btnInstallFromSettings');
+        const btnLabel = document.getElementById('btnInstallPwaLabel');
+        const standalone = isRunningStandalone();
+
+        if (settingsBtn) {
+          settingsBtn.classList.toggle('hidden', standalone);
+        }
+        if (!banner) return;
+
+        let dismissed = false;
+        try { dismissed = localStorage.getItem(INSTALL_DISMISS_KEY) === '1'; } catch (e) {}
+
+        if (standalone || dismissed) {
+          banner.classList.add('hidden');
+          return;
+        }
+
+        if (btnLabel) {
+          btnLabel.textContent = deferredInstallPrompt ? 'Pasang 1 Klik' : 'Pasang';
+        }
+        banner.classList.remove('hidden');
+      }
+
+      function setInstallGuideTab(platform) {
+        const isIos = platform === 'ios';
+        const tabA = document.getElementById('tabInstallAndroid');
+        const tabI = document.getElementById('tabInstallIos');
+        const stepsA = document.getElementById('installStepsAndroid');
+        const stepsI = document.getElementById('installStepsIos');
+
+        stepsA.classList.toggle('hidden', isIos);
+        stepsI.classList.toggle('hidden', !isIos);
+
+        if (isIos) {
+          tabI.className = 'py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition';
+          tabA.className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+        } else {
+          tabA.className = 'py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs transition';
+          tabI.className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 transition';
+        }
+      }
+
+      function openInstallModal() {
+        setInstallGuideTab(isIosDevice() ? 'ios' : 'android');
+        document.getElementById('pwaInstallModal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeInstallModal() {
+        document.getElementById('pwaInstallModal').classList.add('hidden');
+      }
+
+      async function handleInstallClick() {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (choice && choice.outcome === 'accepted') {
+              document.getElementById('pwaInstallBanner').classList.add('hidden');
+              showToast('KasKu sedang dipasang ke layar utama HP-mu!');
+              return;
+            }
+          } catch (e) {
+            deferredInstallPrompt = null;
+          }
+        }
+        openInstallModal();
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        try { localStorage.removeItem(INSTALL_DISMISS_KEY); } catch (err) {}
+        updateInstallBannerVisibility();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        document.getElementById('pwaInstallBanner').classList.add('hidden');
+        const settingsBtn = document.getElementById('btnInstallFromSettings');
+        if (settingsBtn) settingsBtn.classList.add('hidden');
+        showToast('KasKu berhasil dipasang di menu utama HP!');
+      });
+
+      document.getElementById('btnInstallPwa').addEventListener('click', handleInstallClick);
+      document.getElementById('btnInstallFromSettings').addEventListener('click', handleInstallClick);
+      document.getElementById('btnDismissInstallBanner').addEventListener('click', () => {
+        try { localStorage.setItem(INSTALL_DISMISS_KEY, '1'); } catch (e) {}
+        document.getElementById('pwaInstallBanner').classList.add('hidden');
+      });
+      document.getElementById('btnCloseInstallModal').addEventListener('click', closeInstallModal);
+      document.getElementById('btnDoneInstallModal').addEventListener('click', closeInstallModal);
+      document.getElementById('pwaInstallModal').addEventListener('click', (e) => {
+        if (e.target.id === 'pwaInstallModal') closeInstallModal();
+      });
+      document.getElementById('tabInstallAndroid').addEventListener('click', () => setInstallGuideTab('android'));
+      document.getElementById('tabInstallIos').addEventListener('click', () => setInstallGuideTab('ios'));
+      document.getElementById('btnCopyAppUrl').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            showToast('Link aplikasi disalin! Buka di Google Chrome / Safari.');
+          }).catch(() => {
+            fallbackCopyText(url);
+          });
+        } else {
+          fallbackCopyText(url);
+        }
+      });
+
+      function fallbackCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Link aplikasi disalin! Buka di Google Chrome / Safari.');
+        } catch (e) {
+          showToast('Salin alamat dari bar browser atas.');
+        }
+        document.body.removeChild(ta);
+      }
+
       // Init
       applyTheme();
+      updateInstallBannerVisibility();
       switchView('dashboard');
       updatePinUI();
       updateLicenseUI();
