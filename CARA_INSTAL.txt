@@ -1,0 +1,22 @@
+CARA INSTAL APLIKASI KASKU DI HP & WEB
+=======================================
+
+Langkah 1: Ekstrak & Unggah (Sekali Saja)
+1. Ekstrak file ZIP ini sehingga menjadi satu folder berisi:
+   index.html, manifest.json, sw.js, icon-192.png, dan icon-512.png.
+2. Buka https://app.netlify.com/drop di browser komputer atau HP.
+3. Seret (drag & drop) folder hasil ekstrak tersebut ke halaman Netlify Drop.
+4. Dalam beberapa detik, Anda akan mendapatkan link HTTPS permanen (misal: https://kasku-anda.netlify.app).
+
+Langkah 2: Instal Langsung di HP
+- Android (Google Chrome):
+  Buka link tersebut di Chrome -> ketuk menu titik tiga (⋮) di pojok kanan atas
+  -> pilih "Instal aplikasi" atau "Tambahkan ke layar utama".
+- iPhone (Safari):
+  Buka link tersebut di Safari -> ketuk ikon Share (kotak panah ke atas)
+  -> pilih "Tambahkan ke Layar Utama" (Add to Home Screen).
+
+Setelah terpasang, ikon KasKu akan muncul di layar utama HP dan berjalan layar penuh seperti aplikasi biasa.
+
+Opsional — Jika Ingin Jadi File .APK (Android):
+Masukkan link HTTPS dari Langkah 1 ke https://www.pwabuilder.com lalu pilih Package for Stores -> Android untuk mengunduh file .APK.

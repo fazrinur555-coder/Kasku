@@ -1,0 +1,25 @@
+{
+  "name": "KasKu — Catatan Keuangan Harian",
+  "short_name": "KasKu",
+  "description": "Aplikasi catatan keuangan harian, kalender transaksi, anggaran, dan evaluasi arus kas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
