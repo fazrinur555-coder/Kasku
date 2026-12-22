@@ -986,7 +986,13 @@
         <input type="hidden" id="walletId" />
         <div>
           <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nama Dompet / Rekening</label>
-          <input id="walletName" type="text" required placeholder="Contoh: BCA, GoPay, Dompet Tunai" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <div class="flex items-center gap-2.5">
+            <div id="walletBrandPreview" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+              <i data-lucide="banknote" class="w-5 h-5"></i>
+            </div>
+            <input id="walletName" type="text" required placeholder="Contoh: BCA, BRI, BSI, GoPay, DANA" class="flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <p id="walletBrandHint" class="text-[11px] text-slate-400 mt-1">Ikon bank &amp; e-wallet otomatis menyesuaikan nama yang kamu ketik.</p>
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Jenis</label>
@@ -1496,6 +1502,104 @@
         ewallet: { label: 'E-Wallet', icon: 'smartphone', color: 'bg-violet-600' },
         savings: { label: 'Tabungan', icon: 'piggy-bank', color: 'bg-amber-500' },
       };
+
+      const WALLET_BRANDS = [
+        // Bank Digital & Umum Indonesia (spesifik dulu agar tidak tertukar)
+        { keys: ['blu', 'bca digital'], short: 'blu', bg: '#00A8E8', text: '#FFFFFF', accent: '#72EFDD', type: 'bank' },
+        { keys: ['bca', 'bank central asia'], short: 'BCA', bg: '#00529C', text: '#FFFFFF', accent: '#38BDF8', type: 'bank' },
+        { keys: ['bri', 'bank rakyat'], short: 'BRI', bg: '#00529B', text: '#FFFFFF', accent: '#F37021', type: 'bank' },
+        { keys: ['mandiri', 'livin'], short: 'MDR', bg: '#003D79', text: '#FFFFFF', accent: '#FFB703', type: 'bank' },
+        { keys: ['bni', 'wondr'], short: 'BNI', bg: '#005E6A', text: '#FFFFFF', accent: '#F15A23', type: 'bank' },
+        { keys: ['bsi', 'byond', 'syariah indonesia'], short: 'BSI', bg: '#00A39D', text: '#FFFFFF', accent: '#F8AD3C', type: 'bank' },
+        { keys: ['seabank', 'sea bank'], short: 'Sea', bg: '#FF5722', text: '#FFFFFF', accent: '#FDE047', type: 'bank' },
+        { keys: ['jago', 'bank jago'], short: 'Jago', bg: '#FFB703', text: '#1E1B4B', accent: '#7C3AED', type: 'bank' },
+        { keys: ['cimb', 'octo'], short: 'CIMB', bg: '#B91C1C', text: '#FFFFFF', accent: '#FCA5A5', type: 'bank' },
+        { keys: ['btn'], short: 'BTN', bg: '#004B8D', text: '#FFFFFF', accent: '#FACC15', type: 'bank' },
+        { keys: ['permata'], short: 'PMT', bg: '#047857', text: '#FFFFFF', accent: '#A3E635', type: 'bank' },
+        { keys: ['danamon'], short: 'BDMN', bg: '#F59E0B', text: '#1F2937', accent: '#1E293B', type: 'bank' },
+        { keys: ['bjb', 'bank bjb'], short: 'bjb', bg: '#0369A1', text: '#FFFFFF', accent: '#FACC15', type: 'bank' },
+        { keys: ['allo'], short: 'Allo', bg: '#6D28D9', text: '#FFFFFF', accent: '#F472B6', type: 'bank' },
+        { keys: ['neobank', 'neo bank', 'bnc'], short: 'Neo', bg: '#FACC15', text: '#111827', accent: '#0F172A', type: 'bank' },
+        { keys: ['jenius', 'btpn', 'smbc'], short: 'JNS', bg: '#0EA5E9', text: '#FFFFFF', accent: '#BAE6FD', type: 'bank' },
+        { keys: ['ocbc'], short: 'OCBC', bg: '#DC2626', text: '#FFFFFF', accent: '#FECACA', type: 'bank' },
+        { keys: ['maybank'], short: 'MBB', bg: '#FACC15', text: '#111827', accent: '#000000', type: 'bank' },
+        { keys: ['muamalat'], short: 'BMI', bg: '#581C87', text: '#FFFFFF', accent: '#C084FC', type: 'bank' },
+        { keys: ['panin'], short: 'Panin', bg: '#1D4ED8', text: '#FFFFFF', accent: '#93C5FD', type: 'bank' },
+        { keys: ['mega', 'bank mega'], short: 'Mega', bg: '#D97706', text: '#FFFFFF', accent: '#FDE68A', type: 'bank' },
+        { keys: ['sinarmas'], short: 'BSIM', bg: '#DC2626', text: '#FFFFFF', accent: '#FFFFFF', type: 'bank' },
+        { keys: ['krom', 'superbank'], short: 'Bank', bg: '#10B981', text: '#FFFFFF', accent: '#A7F3D0', type: 'bank' },
+        // E-Wallet & Pembayaran
+        { keys: ['gopay', 'go-pay', 'gojek'], short: 'GoPay', bg: '#00AED6', text: '#FFFFFF', accent: '#A5F3FC', type: 'ewallet' },
+        { keys: ['ovo'], short: 'OVO', bg: '#4C3494', text: '#FFFFFF', accent: '#C4B5FD', type: 'ewallet' },
+        { keys: ['dana'], short: 'DANA', bg: '#118EEA', text: '#FFFFFF', accent: '#BAE6FD', type: 'ewallet' },
+        { keys: ['shopeepay', 'spay', 'shopee'], short: 'SPay', bg: '#EE4D2D', text: '#FFFFFF', accent: '#FED7AA', type: 'ewallet' },
+        { keys: ['linkaja', 'link aja'], short: 'Link', bg: '#E11D48', text: '#FFFFFF', accent: '#FDA4AF', type: 'ewallet' },
+        { keys: ['astrapay'], short: 'Astra', bg: '#1E40AF', text: '#FFFFFF', accent: '#93C5FD', type: 'ewallet' },
+        { keys: ['isaku', 'i.saku'], short: 'i.saku', bg: '#2563EB', text: '#FFFFFF', accent: '#FDE047', type: 'ewallet' },
+        { keys: ['paypal'], short: 'PP', bg: '#003087', text: '#FFFFFF', accent: '#38BDF8', type: 'ewallet' },
+        { keys: ['qris'], short: 'QRIS', bg: '#DC2626', text: '#FFFFFF', accent: '#FFFFFF', type: 'ewallet' },
+        // Tabungan / Investasi
+        { keys: ['bibit'], short: 'Bibit', bg: '#059669', text: '#FFFFFF', accent: '#A7F3D0', type: 'savings' },
+        { keys: ['stockbit'], short: 'SB', bg: '#10B981', text: '#FFFFFF', accent: '#D1FAE5', type: 'savings' },
+        { keys: ['ajaib'], short: 'Ajaib', bg: '#2563EB', text: '#FFFFFF', accent: '#BFDBFE', type: 'savings' },
+        { keys: ['pluang'], short: 'Plg', bg: '#0F172A', text: '#FFFFFF', accent: '#38BDF8', type: 'savings' },
+        { keys: ['pegadaian', 'emas'], short: 'Emas', bg: '#047857', text: '#FFFFFF', accent: '#FACC15', type: 'savings' }
+      ];
+
+      function detectWalletBrand(name) {
+        const clean = String(name || '').toLowerCase().trim();
+        if (!clean) return null;
+        const padded = ' ' + clean.replace(/[^a-z0-9.]+/g, ' ') + ' ';
+        for (const b of WALLET_BRANDS) {
+          for (const k of b.keys) {
+            if (clean === k || padded.includes(' ' + k + ' ') || (k.length >= 4 && clean.includes(k))) {
+              return b;
+            }
+          }
+        }
+        return null;
+      }
+
+      function renderWalletAvatarHtml(name, type) {
+        const brand = detectWalletBrand(name);
+        if (brand) {
+          const fontSize = brand.short.length >= 5 ? 'text-[9px]' : brand.short.length === 4 ? 'text-[10px]' : 'text-[11px]';
+          return `
+            <div class="relative w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden shadow-xs select-none" style="background-color:${brand.bg};color:${brand.text}">
+              <span class="absolute top-0 right-0 w-3.5 h-3.5 rounded-bl-lg opacity-90" style="background-color:${brand.accent}"></span>
+              <span class="${fontSize} font-extrabold tracking-tight leading-none relative z-10">${brand.short}</span>
+            </div>
+          `;
+        }
+        const meta = WALLET_META[type] || WALLET_META.cash;
+        return `
+          <div class="w-10 h-10 rounded-xl ${meta.color} text-white flex items-center justify-center shrink-0 shadow-xs">
+            <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+          </div>
+        `;
+      }
+
+      function updateWalletBrandPreview(autoSelectType = false) {
+        const nameEl = document.getElementById('walletName');
+        const typeEl = document.getElementById('walletType');
+        const previewEl = document.getElementById('walletBrandPreview');
+        const hintEl = document.getElementById('walletBrandHint');
+        if (!nameEl || !typeEl || !previewEl) return;
+
+        const nameVal = nameEl.value.trim();
+        const brand = detectWalletBrand(nameVal);
+        if (brand && autoSelectType && !document.getElementById('walletId').value) {
+          typeEl.value = brand.type;
+        }
+        const html = renderWalletAvatarHtml(nameVal, typeEl.value);
+        previewEl.outerHTML = html.replace('<div ', '<div id="walletBrandPreview" ');
+        if (hintEl) {
+          hintEl.textContent = brand
+            ? `Terdeteksi otomatis: ikon ${brand.short} (${(WALLET_META[brand.type] || WALLET_META.bank).label}).`
+            : 'Ikon bank & e-wallet otomatis menyesuaikan nama yang kamu ketik.';
+        }
+        if (window.lucide) lucide.createIcons();
+      }
 
       const MONTH_NAMES = [
         'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -2237,9 +2341,14 @@
           ? 'text-rose-600 dark:text-rose-400'
           : 'text-sky-600 dark:text-sky-400';
 
+        const walletObj = state.wallets.find(w => w.id === tx.walletId);
+        const walletBrand = walletObj ? detectWalletBrand(walletObj.name) : null;
         const walletLabel = tx.type === 'transfer'
           ? `${getWalletName(tx.walletId)} → ${getWalletName(tx.toWalletId)}`
           : getWalletName(tx.walletId);
+        const walletBadgeHtml = walletBrand
+          ? `<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full shrink-0" style="background-color:${walletBrand.bg}"></span><span>${escapeHtml(walletLabel)}</span></span>`
+          : `<span>${escapeHtml(walletLabel)}</span>`;
 
         const dateObj = new Date(tx.date + 'T00:00:00');
         const dateShort = isNaN(dateObj) ? tx.date : dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
@@ -2255,7 +2364,7 @@
                 <div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 truncate">
                   <span>${escapeHtml(cat.name)}</span>
                   <span>•</span>
-                  <span>${escapeHtml(walletLabel)}</span>
+                  ${walletBadgeHtml}
                   <span class="hidden sm:inline">•</span>
                   <span class="hidden sm:inline">${dateShort}</span>
                 </div>
@@ -2766,9 +2875,7 @@
             <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4">
               <div class="flex items-start justify-between">
                 <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl ${meta.color} text-white flex items-center justify-center">
-                    <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
-                  </div>
+                  ${renderWalletAvatarHtml(w.name, w.type)}
                   <div>
                     <div class="font-bold text-sm">${escapeHtml(w.name)}</div>
                     <div class="text-xs text-slate-500 dark:text-slate-400">${meta.label}</div>
@@ -2946,6 +3053,7 @@
           document.getElementById('walletId').value = '';
         }
         document.getElementById('walletModal').classList.remove('hidden');
+        updateWalletBrandPreview(false);
       }
 
       function escapeHtml(str) {
@@ -3280,6 +3388,8 @@
       // Wallet Modal Events
       document.getElementById('btnAddWallet').addEventListener('click', () => openWalletModal());
       document.getElementById('btnCloseWalletModal').addEventListener('click', () => document.getElementById('walletModal').classList.add('hidden'));
+      document.getElementById('walletName').addEventListener('input', () => updateWalletBrandPreview(true));
+      document.getElementById('walletType').addEventListener('change', () => updateWalletBrandPreview(false));
       document.getElementById('walletForm').addEventListener('submit', e => {
         e.preventDefault();
         const id = document.getElementById('walletId').value;
