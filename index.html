@@ -3618,7 +3618,7 @@
         const lower = text.toLowerCase();
 
         // Detect amount (supports: 35rb, 35k, 1.5jt, 2,5 juta, 50000, rp 25.000)
-        const amtMatch = lower.match(/(?:rp\.?\s*)?(\d+(?:[.,]\d+)?)\s*(juta|jt|ribu|rb|k)?/);
+        const amtMatch = lower.match(/(?:rp\.?\s*)?(\d+(?:[.,]\d+)?)\s*(juta|jt|ribu|rb|k)?\b/);
         if (!amtMatch) return null;
 
         let numStr = amtMatch[1];
@@ -3637,7 +3637,7 @@
 
         // Detect type
         let type = 'expense';
-        if (/(transfer|tf|kirim saldo|top\s?up|tarik tunai|tabung)/.test(lower)) type = 'transfer';
+        if (/(transfer|tf\b|kirim saldo|top\s?up|tarik tunai|tabung)/.test(lower)) type = 'transfer';
         else if (/(gaji|pemasukan|masuk|bonus|thr|dividen|fee|proyek|project|jualan|omzet|pendapatan|terima)/.test(lower)) type = 'income';
 
         // Detect wallet
@@ -3700,7 +3700,7 @@
 
         // Clean note
         const cleanNote = text
-          .replace(/(?:rp\.?\s*)?\d+(?:[.,]\d+)?\s*(juta|jt|ribu|rb|k)?/i, '')
+          .replace(/(?:rp\.?\s*)?\d+(?:[.,]\d+)?\s*(juta|jt|ribu|rb|k)?\b/i, '')
           .replace(/\s+/g, ' ')
           .trim() || getCategoryInfo(category, type).name;
 
